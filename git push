@@ -1,0 +1,45 @@
+# Scoping_review
+
+mkdir implicit-bias-r && cd implicit-bias-r
+git init
+
+mkdir -p analysis data/raw data/processed figs R scripts .github/workflows docs
+
+# .gitignore (R)
+cat > .gitignore <<'EOF'
+.Rhistory
+.RData
+.Rproj.user/
+.Ruserdata
+*.Rcheck/
+*_cache/
+cache/
+.DS_Store
+renv/library/
+renv/staging/
+renv.lock
+EOF
+
+# LICENSE (MIT)
+cat > LICENSE <<'EOF'
+MIT License
+
+Copyright (c) 2025 TU NOMBRE
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+...
+SOFTWARE.
+EOF
+
+# README (en inglés B2, ver sección 3)
+cat > README.md <<'EOF'
+# Implicit Bias — R Research Compendium
+This repository shows my quantitative skills in **R** with a simple, reproducible workflow. It includes data prep, a small regression model, a figure, and a Quarto report.
+
+## How to run
+1) Open the project in RStudio (or set working dir here).
+2) (Optional) Reproducible environment:
+   ```r
+   install.packages("renv"); renv::init()
+   renv::install(c("tidyverse","broom","ggplot2","readr","here","knitr"))
+   renv::snapshot()
